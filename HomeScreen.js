@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { STUDENTS_API_URL as API_URL, TEACHERS_API_URL as TEACHER_API_URL, CLASSES_API_URL as CLASS_API_URL, SUBJECTS_API_URL } from './config';
 import { useNavigation, useFocusEffect } from '@react-navigation/native'; // CẬP NHẬT: Thêm useFocusEffect
 
 // API URL
-const API_URL = "http://172.20.10.5:5000/api";
-const TEACHER_API_URL = "http://172.20.10.5:5001/api";
-const CLASS_API_URL = "http://172.20.10.5:5002/api";
-const SUBJECTS_API_URL = "http://172.20.10.5:5003/api";
 
 const HomeScreen = () => {
   const navigation = useNavigation();

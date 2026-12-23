@@ -10,9 +10,9 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { SUBJECTS_API_URL as API_URL } from './config';
 
 // API URL
-const API_URL = "http://172.20.10.5:5003/api"; // Subjects API
 
 const SubjectsScreen = () => {
   const [subjects, setSubjects] = useState([]);

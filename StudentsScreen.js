@@ -12,8 +12,8 @@ import {
   ActivityIndicator,
 } from "react-native";
 import Icon from "react-native-vector-icons/MaterialIcons";
+import { STUDENTS_API_URL as API_URL } from './config';
 
-const API_URL = "http://172.20.10.5:5000/api";
 
 export default function StudentsScreen() {
   const [students, setStudents] = useState([]);

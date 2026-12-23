@@ -2,10 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, TextInput, View, TouchableOpacity, Alert, KeyboardAvoidingView, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-const adminAccount = {
-    username: 'admin',
-    password: 'admin123'
-};
+import { DEMO_USERNAME, DEMO_PASSWORD } from '../config';
 
 export default function DangNhap({ navigation }) {
     const [showPassword, setShowPassword] = useState(false);
@@ -18,7 +15,7 @@ export default function DangNhap({ navigation }) {
         
         // Simulate loading
         setTimeout(() => {
-            if (username === adminAccount.username && password === adminAccount.password) {
+            if (DEMO_PASSWORD && username === DEMO_USERNAME && password === DEMO_PASSWORD) {
                 Alert.alert('Đăng nhập thành công', 'Chào mừng quản trị viên!', [
                     { text: 'OK', onPress: () => navigation.navigate('MainTabs') }
                 ]);

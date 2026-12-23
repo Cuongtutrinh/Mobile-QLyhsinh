@@ -2,7 +2,7 @@
 
 Ứng dụng mobile quản lý học sinh dành cho quản trị viên nhà trường. Ứng dụng được xây dựng bằng Expo/React Native, cung cấp các màn hình đăng nhập, tổng quan, quản lý học sinh, giáo viên, lớp học, môn học, lịch học, điểm danh, điểm số và thống kê.
 
-> **Trạng thái hiện tại:** Repository chủ yếu là frontend React Native. Dữ liệu được lấy từ các API nội bộ qua địa chỉ IP hard-code hoặc từ dữ liệu mẫu trong `data.js`. Backend và cơ sở dữ liệu không nằm trong repository này.
+> **Trạng thái hiện tại:** Repository chủ yếu là frontend React Native. Dữ liệu được lấy từ các API nội bộ qua địa chỉ cấu hình trong `.env` hoặc từ dữ liệu mẫu trong `data.js`. Backend và cơ sở dữ liệu không nằm trong repository này.
 
 ## 1. Công nghệ sử dụng
 
@@ -63,9 +63,7 @@ Expo
 ```text
 DangNhap
   ├── Nhập username/password
-  ├── So sánh với tài khoản hard-code:
-  │     username: admin
-  │     password: admin123
+  ├── So sánh với tài khoản demo khai báo trong .env
   ├── Đúng  -> Alert thành công -> MainTabs
   └── Sai   -> Alert đăng nhập thất bại
 ```
@@ -91,10 +89,10 @@ Ngoài các tab, Stack Navigator còn mở trực tiếp các màn hình quản 
 
 ```text
 HomeScreen focus
-  ├── GET http://172.20.10.5:5000/api/students
-  ├── GET http://172.20.10.5:5001/api/teachers
-  ├── GET http://172.20.10.5:5002/api/classes
-  └── GET http://172.20.10.5:5003/api/subjects
+  ├── GET <API_HOST>:5000/api/students
+  ├── GET <API_HOST>:5001/api/teachers
+  ├── GET <API_HOST>:5002/api/classes
+  └── GET <API_HOST>:5003/api/subjects
         └── Cập nhật 4 card số lượng trên dashboard
 ```
 
@@ -126,7 +124,7 @@ Tìm kiếm
 
 ### 5.1. Học sinh — `StudentsScreen.js`
 
-- API gốc: `http://172.20.10.5:5000/api`
+- API gốc: `<API_HOST>:5000/api`
 - Endpoint được sử dụng:
   - `GET /students`
   - `GET /classes`
@@ -139,7 +137,7 @@ Tìm kiếm
 
 ### 5.2. Giáo viên — `TeachersScreen.js`
 
-- API gốc: `http://172.20.10.5:5001/api`
+- API gốc: `<API_HOST>:5001/api`
 - Endpoint:
   - `GET /teachers`
   - `GET /teachers/search?name={searchTerm}`
@@ -151,8 +149,8 @@ Tìm kiếm
 
 ### 5.3. Lớp học — `ClassesScreen.js`
 
-- API lớp: `http://172.20.10.5:5002/api`
-- API giáo viên tham chiếu: `http://172.20.10.5:5001/api`
+- API lớp: `<API_HOST>:5002/api`
+- API giáo viên tham chiếu: `<API_HOST>:5001/api`
 - Endpoint lớp:
   - `GET /classes`
   - `GET /classes/search?name={searchTerm}`
@@ -165,7 +163,7 @@ Tìm kiếm
 
 ### 5.4. Môn học — `SubjectsScreen.js`
 
-- API gốc: `http://172.20.10.5:5003/api`
+- API gốc: `<API_HOST>:5003/api`
 - Endpoint:
   - `GET /subjects`
   - `GET /subjects/search?name={searchTerm}`
@@ -287,16 +285,16 @@ Các màn hình lịch học, điểm danh, điểm số và thống kê đang p
 
 ### API URL
 
-Các màn hình đang dùng IP nội bộ cố định `172.20.10.5` và các port:
+Địa chỉ backend được khai báo một lần trong `config.js` và lấy từ biến `EXPO_PUBLIC_API_HOST`:
 
 | Dữ liệu | Base URL |
 |---|---|
-| Học sinh | `http://172.20.10.5:5000/api` |
-| Giáo viên | `http://172.20.10.5:5001/api` |
-| Lớp học | `http://172.20.10.5:5002/api` |
-| Môn học | `http://172.20.10.5:5003/api` |
+| Học sinh | `<API_HOST>:5000/api` |
+| Giáo viên | `<API_HOST>:5001/api` |
+| Lớp học | `<API_HOST>:5002/api` |
+| Môn học | `<API_HOST>:5003/api` |
 
-Thiết bị chạy Expo phải truy cập được máy chủ ở địa chỉ này. Khi đổi mạng hoặc đổi máy backend, nên chuyển các URL sang file cấu hình hoặc biến môi trường thay vì sửa trực tiếp từng màn hình.
+Khi chạy trên điện thoại thật, đặt `EXPO_PUBLIC_API_HOST` thành địa chỉ IP nội bộ của máy chạy backend.
 
 ### Quyền truy cập mạng Android
 
@@ -306,6 +304,7 @@ Khi chạy trên thiết bị Android thật, cần bảo đảm thiết bị v�
 
 ```bash
 npm install
+cp .env.example .env   # đặt API host và tài khoản demo
 npm start
 ```
 
@@ -321,8 +320,8 @@ Các lệnh trên được khai báo trong `package.json` và sử dụng Expo C
 
 ## 13. Hạn chế và việc nên cải thiện
 
-1. **Thông tin đăng nhập đang hard-code** trong `taikhoan/dangnhap.js`; cần thay bằng API xác thực, token và cơ chế bảo vệ route.
-2. **Không có file cấu hình API tập trung**; bốn base URL đang lặp lại trong nhiều file và dùng IP cố định.
+1. **Đăng nhập chỉ là bản demo phía client**; cần API xác thực, token và cơ chế bảo vệ route trước khi dùng thật.
+2. **Chưa có lớp gọi API dùng chung**; mỗi màn hình tự gọi `fetch`.
 3. **Dữ liệu bị chia thành hai nguồn:** CRUD dùng API, còn lịch/điểm/điểm danh/thống kê phần lớn dùng dữ liệu local.
 4. **Điểm và dữ liệu điểm danh chưa đồng bộ backend**; điểm danh chỉ lưu trên thiết bị bằng AsyncStorage.
 5. **Import Excel chưa triển khai** ở màn hình học sinh, giáo viên và lớp.

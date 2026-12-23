@@ -12,10 +12,9 @@ import {
   ActivityIndicator,
 } from "react-native";
 import Icon from "react-native-vector-icons/MaterialIcons";
+import { CLASSES_API_URL as API_URL, TEACHERS_API_URL as TEACHER_API_URL } from './config';
 
 // API URL
-const API_URL = "http://172.20.10.5:5002/api"; // Classes API
-const TEACHER_API_URL = "http://172.20.10.5:5001/api"; // Teachers API
 
 export default function ClassesScreen() {
   const [classes, setClasses] = useState([]);
